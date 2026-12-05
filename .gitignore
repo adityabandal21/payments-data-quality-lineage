@@ -1,0 +1,3 @@
+data/raw/
+*.duckdb
+.DS_Store
