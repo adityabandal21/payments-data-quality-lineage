@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Cleaned payment transactions: renamed columns, exact decimal amounts, standardized bank codes."
+    columns:
+      - name: transaction_id
+        description: "Surrogate key generated in staging (source has no transaction ID)."
+        tests:
+          - unique
+          - not_null
+      - name: from_bank_id
+        description: "Sending bank, standardized to integer (PF-02)."
+        tests:
+          - not_null
+      - name: to_bank_id
+        description: "Receiving bank, standardized to integer (PF-02)."
+        tests:
+          - not_null
+      - name: amount_paid
+        tests:
+          - not_null
+      - name: payment_format
+        tests:
+          - accepted_values:
+             arguments:
+              values: ['ACH', 'Wire', 'Cheque', 'Credit Card', 'Cash', 'Reinvestment', 'Bitcoin']
+
+  - name: stg_accounts
+    description: "Account master with snake_case names and integer bank ID."
+    tests:
+      - unique:
+          column_name: "bank_id || '-' || account_number"
+    columns:
+      - name: account_number
+        tests:
+          - not_null
