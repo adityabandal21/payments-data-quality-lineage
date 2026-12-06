@@ -1,0 +1,7 @@
+pdq_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/payments.duckdb
+      threads: 4
