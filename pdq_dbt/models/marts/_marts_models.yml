@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_payments
+    description: "Reporting fact table: one row per payment with amounts converted to USD."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: amount_paid_usd
+        description: "Amount paid converted to USD using fx_rates (rates implied from source data, PF-12)."
+        tests:
+          - not_null
+      - name: amount_received_usd
+        tests:
+          - not_null
+
+seeds:
+  - name: fx_rates
+    description: "USD reference rates implied from source cross-currency transactions (median per currency). See PF-12."
+    columns:
+      - name: currency
+        tests:
+          - unique
+          - not_null
+      - name: usd_per_unit
+        tests:
+          - not_null

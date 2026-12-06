@@ -73,3 +73,19 @@ Happy modeling!
 [0m13:23:42.358270 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10997b050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b71b7d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e18c1d0>]}
 [0m13:23:42.358489 [debug] [MainThread]: Flushing usage events
 [0m13:23:42.770359 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m14:40:50.681443 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109e6b5c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a0ec5f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a0ec350>]}
+
+
+============================== 14:40:50.683876 | ca1bed0e-f928-4161-9e26-4c3ddc393ecb ==============================
+[0m14:40:50.683876 [info ] [MainThread]: Running with dbt=1.12.8
+[0m14:40:50.684136 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'hints_enabled': 'True', 'invocation_command': 'dbt seed', 'warn_error': 'None', 'log_path': 'logs', 'introspect': 'True', 'version_check': 'True', 'profiles_dir': '/Users/adityabandal/.dbt', 'no_print': 'None', 'debug': 'False', 'write_json': 'True', 'target_path': 'None', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'partial_parse': 'True', 'log_cache_events': 'False', 'static_parser': 'True', 'printer_width': '80', 'use_experimental_parser': 'False', 'quiet': 'False', 'log_format': 'default', 'empty': 'False'}
+[0m14:40:50.684405 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/adityabandal/portfolio/payments-data-quality-lineage/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m14:40:50.686132 [debug] [MainThread]: Resource report: {"command_name": "seed", "command_success": false, "command_wall_clock_time": 0.04701971, "process_in_blocks": "0", "process_kernel_time": 0.123765, "process_mem_max_rss": "135266304", "process_out_blocks": "0", "process_user_time": 1.031565}
+[0m14:40:50.686373 [debug] [MainThread]: Command `dbt seed` failed at 14:40:50.686330 after 0.05 seconds
+[0m14:40:50.686517 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a0bbd10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a0bb3e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109f04c50>]}
+[0m14:40:50.686643 [debug] [MainThread]: Flushing usage events
+[0m14:40:52.095590 [debug] [MainThread]: An error was encountered while trying to flush usage events
