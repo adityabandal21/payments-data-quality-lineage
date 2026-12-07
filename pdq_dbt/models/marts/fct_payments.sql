@@ -47,7 +47,10 @@ final as (
         cast(round(t.amount_paid * fx_paid.usd_per_unit, 2) as decimal(22, 2))
             > {{ var('large_payment_threshold_usd') }}                                  as is_unusually_large,
 
-        t.is_laundering
+                t.is_laundering,
+
+        -- PF-07: synthetic RTP payments are labeled so reports can include or exclude them
+        t.is_synthetic
 
     from transactions t
     left join fx as fx_paid
