@@ -38,3 +38,9 @@ models:
 vars:
   # DQ-18 / PF-05: payments above this USD amount are flagged for review (decision Q2: above p99.99)
   large_payment_threshold_usd: 1000000000
+
+# PDQ-15: log every DQ test result to main.dq_results
+on-run-start:
+- "{{ create_dq_results_table() }}"
+on-run-end:
+- "{{ log_dq_results(results) }}"

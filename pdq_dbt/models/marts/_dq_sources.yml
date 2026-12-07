@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: dq
+    description: "Data quality results written by the on-run-end hook (macro log_dq_results)."
+    schema: main
+    tables:
+      - name: dq_results
+        description: "One row per DQ test per dbt run; history is appended, never overwritten."
