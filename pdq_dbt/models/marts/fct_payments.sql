@@ -1,6 +1,6 @@
 -- Reporting fact table: one row per payment, with USD amounts and DQ flags.
 -- Resolves PF-08 (mixed currencies) and PF-06 (incomplete days after Sept 10).
--- Flags PF-04 (format/currency mismatch) for Payments Operations.
+-- Flags PF-04 (format/currency mismatch) and PF-05 (unusually large payments) for Payments Operations.
 -- Working assumption (open question Q1): amount_paid is the official reporting amount.
 
 {{ config(materialized='table') }}
@@ -42,6 +42,10 @@ final as (
 
         -- DQ-16 / PF-04: payment format and currency must agree on Bitcoin (flag only; known source issue)
         (t.payment_format = 'Bitcoin') <> (t.payment_currency = 'Bitcoin')              as is_format_currency_mismatch,
+
+        -- DQ-18 / PF-05: flag unusually large payments for review (threshold set in dbt_project.yml vars)
+        cast(round(t.amount_paid * fx_paid.usd_per_unit, 2) as decimal(22, 2))
+            > {{ var('large_payment_threshold_usd') }}                                  as is_unusually_large,
 
         t.is_laundering
 

@@ -34,3 +34,7 @@ models:
       +materialized: view
     marts:
       +materialized: table
+
+vars:
+  # DQ-18 / PF-05: payments above this USD amount are flagged for review (decision Q2: above p99.99)
+  large_payment_threshold_usd: 1000000000
