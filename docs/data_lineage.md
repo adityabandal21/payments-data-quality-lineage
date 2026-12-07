@@ -1,0 +1,1 @@
+> Note: the link from the tests to `dq_results` is created by the `on-run-end` hook, so it does not appear in dbt's automatic graph. The business diagram above shows it.
