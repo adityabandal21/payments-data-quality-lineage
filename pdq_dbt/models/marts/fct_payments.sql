@@ -1,6 +1,7 @@
--- Reporting fact table: one row per payment, with USD amounts.
+-- Reporting fact table: one row per payment, with USD amounts and DQ flags.
 -- Resolves PF-08 (mixed currencies) and PF-06 (incomplete days after Sept 10).
--- Working assumption (open question for stakeholders): amount_paid is the official reporting amount.
+-- Flags PF-04 (format/currency mismatch) for Payments Operations.
+-- Working assumption (open question Q1): amount_paid is the official reporting amount.
 
 {{ config(materialized='table') }}
 
@@ -38,6 +39,9 @@ final as (
 
         -- PF-06: flag the usable reporting window
         t.transaction_date between date '2022-09-01' and date '2022-09-10'              as is_in_reporting_window,
+
+        -- DQ-16 / PF-04: payment format and currency must agree on Bitcoin (flag only; known source issue)
+        (t.payment_format = 'Bitcoin') <> (t.payment_currency = 'Bitcoin')              as is_format_currency_mismatch,
 
         t.is_laundering
 
